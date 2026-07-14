@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'Geist Mono', 'SF Mono', 'Cascadia Code', monospace;
+
+  --color-paper: #FAFAF8;
+  --color-ink: #171717;
+  --color-muted: #666670;
+  --color-whisper: #E5E5E3;
+  --color-accent: #2C5CC5;
+  --color-accent-subtle: #F2F5FC;
+  --color-rose: #D93838;
+  --color-sage: #2D8A56;
+  --color-amber: #C2780A;
+
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-scale-in: scale-in 0.25s ease-out;
+  --animate-slide-up: slide-up 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-chevron-rotate: chevron-rotate 0.2s ease-out;
+  --animate-row-enter: row-enter 0.4s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chevron-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(90deg); }
+}
+
+@keyframes row-enter {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background: #0D0D0D;
+  color: #ECECEC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5E5E3;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4D4D0;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3A3A3A;
+}
+
+::selection {
+  background: #DBE4F8;
+  color: #1A3A7A;
+}
+
+.dark ::selection {
+  background: #1E3A5F;
+  color: #BFDBFE;
+}

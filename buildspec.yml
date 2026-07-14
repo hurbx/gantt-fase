@@ -1,0 +1,35 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+
+  pre_build:
+    commands:
+      - echo "=== Instalando dependencias del frontend ==="
+      - npm ci
+
+  build:
+    commands:
+      - echo "=== Compilando frontend con Vite ==="
+      - npm run build
+      - echo "=== Instalando dependencias del backend ==="
+      - cd backend && npm ci --production && cd ..
+      - echo "=== Empaquetando artefacto de despliegue ==="
+      - mkdir -p deployment
+      - cp -r dist deployment/
+      - cp -r backend deployment/
+      - cp appspec.yml deployment/
+      - cp -r scripts deployment/
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: deployment
+  name: gantt-build-$(date +%Y%m%d-%H%M%S)
+
+cache:
+  paths:
+    - 'node_modules/**/*'
+    - 'backend/node_modules/**/*'
